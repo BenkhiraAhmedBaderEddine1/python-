@@ -1768,3 +1768,1175 @@ This lesson introduces one of the most important concepts in programming: decisi
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:064E3B,100:00FF99&height=110&section=footer" width="100%"/>
 </p>
 
+
+
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,45:0D47A1,100:00D4FF&height=220&section=header&text=PYTHON%20LESSON%2003&fontSize=42&fontColor=FFFFFF&animation=fadeIn&fontAlignY=35&desc=CONDITIONAL%20STATEMENTS%20%26%20LOGICAL%20OPERATORS&descSize=15&descAlignY=58&descColor=00D4FF" width="100%"/>
+
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Level](https://img.shields.io/badge/Level-Beginner%20→%20Intermediate-00D4FF?style=for-the-badge)]()
+[![Course](https://img.shields.io/badge/Course-Python%20Zero%20to%20Advanced-111111?style=for-the-badge)]()
+[![Lesson](https://img.shields.io/badge/Lesson-03-FF4B4B?style=for-the-badge)]()
+
+### FROM ZERO TO ADVANCED — PYTHON PROGRAMMING
+
+**LESSON 03 | PROGRAMMING LOGIC**
+
+*Teaching computers how to make decisions.*
+
+</div>
+
+---
+
+# 01 — INTRODUCTION
+
+Welcome to **Python Lesson 03**.
+
+In the previous lessons, we learned how to:
+
+- Display information using `print()`.
+- Store information in variables.
+- Work with integers, floats, strings and booleans.
+- Receive user input using `input()`.
+- Convert data types.
+- Format strings using f-strings.
+- Perform mathematical operations.
+
+Now we are going to learn something fundamental:
+
+> **How can we make a computer take decisions?**
+
+Consider these real-world situations:
+
+| Situation | Programming Decision |
+|---|---|
+| Student examination | If grade ≥ 10, the student passes |
+| Temperature monitoring | If temperature exceeds 40°C, display a warning |
+| Authentication | If password is correct, grant access |
+| Electrical protection | If voltage is too high, activate protection |
+
+This programming concept is called **conditional programming**.
+
+## LESSON OBJECTIVES
+
+By the end of this lesson, you should understand how to:
+
+1. Compare values using comparison operators.
+2. Use `if`, `else`, and `elif`.
+3. Combine conditions using logical operators.
+4. Build nested conditional structures.
+5. Use membership operators.
+6. Write conditional expressions.
+7. Develop decision-based applications.
+8. Implement basic engineering protection logic.
+
+---
+
+# 02 — COMPARISON OPERATORS
+
+Before learning conditional statements, you must understand comparison operators.
+
+Comparison operators compare two values and return a Boolean result:
+
+- `True`
+- `False`
+
+## Operator Reference
+
+| Operator | Meaning | Example | Result |
+|:---:|---|---|:---:|
+| `==` | Equal to | `10 == 10` | True |
+| `!=` | Not equal to | `10 != 5` | True |
+| `>` | Greater than | `10 > 5` | True |
+| `<` | Less than | `10 < 5` | False |
+| `>=` | Greater than or equal | `10 >= 10` | True |
+| `<=` | Less than or equal | `5 <= 10` | True |
+
+### Example 01 — Comparing Values
+
+```python
+a = 10
+b = 20
+
+print(a == b)
+print(a != b)
+print(a > b)
+print(a < b)
+```
+
+**Output:**
+
+```text
+False
+True
+False
+True
+```
+
+### Example 02 — Understanding Boolean Results
+
+```python
+age = 23
+
+print(age >= 18)
+print(age < 18)
+```
+
+**Output:**
+
+```text
+True
+False
+```
+
+Why?
+
+Because 23 is greater than or equal to 18.
+
+### IMPORTANT — `=` vs `==`
+
+Never confuse assignment with comparison.
+
+```python
+x = 10
+```
+
+This assigns a value to a variable.
+
+```python
+x == 10
+```
+
+This compares the value of `x` with 10.
+
+---
+
+# 03 — THE IF STATEMENT
+
+The `if` statement allows Python to execute code only when a condition is true.
+
+## Syntax
+
+```python
+if condition:
+    # Instructions
+```
+
+### Example
+
+```python
+age = 20
+
+if age >= 18:
+    print("You are an adult")
+```
+
+**Output:**
+
+```text
+You are an adult
+```
+
+### How Python Executes This Program
+
+1. Python checks whether `age >= 18`.
+2. The result is `True`.
+3. Python executes the indented instruction.
+4. The message is displayed.
+
+### What Happens If the Condition Is False?
+
+```python
+age = 15
+
+if age >= 18:
+    print("You are an adult")
+```
+
+**Output:**
+
+```text
+```
+
+Nothing happens because the condition is false.
+
+This is why we need the `else` statement.
+
+---
+
+# 04 — THE ELSE STATEMENT
+
+The `else` statement executes when the `if` condition is false.
+
+## Syntax
+
+```python
+if condition:
+    # If true
+else:
+    # If false
+```
+
+### Example — Age Verification
+
+```python
+age = int(input("Enter your age: "))
+
+if age >= 18:
+    print("You are an adult")
+else:
+    print("You are a minor")
+```
+
+**Example Execution 01:**
+
+```text
+Enter your age: 16
+You are a minor
+```
+
+**Example Execution 02:**
+
+```text
+Enter your age: 25
+You are an adult
+```
+
+### Execution Logic
+
+```text
+             START
+               |
+               v
+       Is age >= 18?
+          /       \
+        YES        NO
+         |          |
+         v          v
+      Display    Display
+       Adult      Minor
+         |          |
+         +----+-----+
+              |
+              v
+             END
+```
+
+---
+
+# 05 — THE ELIF STATEMENT
+
+What if we have more than two possible conditions?
+
+For example, imagine a university grading system.
+
+## University Grading Classification
+
+| Grade | Result |
+|:---:|---|
+| 18–20 | Excellent |
+| 16–17 | Very Good |
+| 14–15 | Good |
+| 12–13 | Fair |
+| 10–11 | Pass |
+| Below 10 | Fail |
+
+We can use `elif`, which means **else if**.
+
+### Example — University Grading System
+
+```python
+grade = float(input("Enter your grade: "))
+
+if grade >= 18:
+    print("Excellent")
+
+elif grade >= 16:
+    print("Very Good")
+
+elif grade >= 14:
+    print("Good")
+
+elif grade >= 12:
+    print("Fair")
+
+elif grade >= 10:
+    print("Pass")
+
+else:
+    print("Fail")
+```
+
+**Example:**
+
+```text
+Enter your grade: 15.5
+Good
+```
+
+### IMPORTANT
+
+Python checks conditions from top to bottom.
+
+Once a condition is true, Python executes that block and skips the remaining branches.
+
+### Another Example — Temperature Classification
+
+```python
+temperature = float(input("Enter temperature: "))
+
+if temperature >= 40:
+    print("Extreme heat")
+
+elif temperature >= 30:
+    print("Hot weather")
+
+elif temperature >= 20:
+    print("Warm weather")
+
+elif temperature >= 10:
+    print("Cool weather")
+
+else:
+    print("Cold weather")
+```
+
+---
+
+# 06 — LOGICAL OPERATORS
+
+Now we are going to combine multiple conditions.
+
+Python provides three main logical operators.
+
+| Operator | Meaning |
+|:---:|---|
+| `and` | Both conditions must be true |
+| `or` | At least one condition must be true |
+| `not` | Reverses the Boolean result |
+
+## A — AND Operator
+
+Both conditions must be true.
+
+```python
+age = 23
+has_certificate = True
+
+if age >= 18 and has_certificate == True:
+    print("You meet the requirements")
+else:
+    print("Requirements not met")
+```
+
+**Output:**
+
+```text
+You meet the requirements
+```
+
+### AND Truth Table
+
+| Condition A | Condition B | A and B |
+|:---:|:---:|:---:|
+| True | True | True |
+| True | False | False |
+| False | True | False |
+| False | False | False |
+
+## B — OR Operator
+
+At least one condition must be true.
+
+```python
+has_email = True
+has_phone = False
+
+if has_email or has_phone:
+    print("You can create an account")
+else:
+    print("You cannot create an account")
+```
+
+**Output:**
+
+```text
+You can create an account
+```
+
+### OR Truth Table
+
+| A | B | A or B |
+|:---:|:---:|:---:|
+| True | True | True |
+| True | False | True |
+| False | True | True |
+| False | False | False |
+
+## C — NOT Operator
+
+The `not` operator reverses the Boolean value.
+
+```python
+is_blocked = False
+
+if not is_blocked:
+    print("Access granted")
+else:
+    print("Access denied")
+```
+
+**Output:**
+
+```text
+Access granted
+```
+
+### NOT Truth Table
+
+| A | not A |
+|:---:|:---:|
+| True | False |
+| False | True |
+
+---
+
+# 07 — COMBINING MULTIPLE CONDITIONS
+
+You can combine comparison and logical operators to create more advanced decisions.
+
+## Example 01 — University Admission System
+
+Imagine a university requires:
+
+- Minimum age: 18.
+- Minimum grade: 12/20.
+
+```python
+age = int(input("Enter your age: "))
+grade = float(input("Enter your grade: "))
+
+if age >= 18 and grade >= 12:
+    print("Congratulations! You meet the admission requirements.")
+else:
+    print("Sorry, you do not meet the requirements.")
+```
+
+**Example:**
+
+```text
+Enter your age: 23
+Enter your grade: 15
+
+Congratulations! You meet the admission requirements.
+```
+
+## Example 02 — Login System
+
+A user can log in using either a username or an email, provided the password is correct.
+
+```python
+username = input("Enter username: ")
+email = input("Enter email: ")
+password = input("Enter password: ")
+
+if (username == "ahmed" or email == "ahmed@gmail.com") and password == "python123":
+    print("Login successful!")
+else:
+    print("Invalid credentials!")
+```
+
+This demonstrates how `and`, `or`, and parentheses work together.
+
+**Note:** This is a learning example, not a secure real-world authentication system.
+
+## Example 03 — Checking a Number Range
+
+```python
+number = int(input("Enter a number: "))
+
+if number >= 1 and number <= 100:
+    print("Number is between 1 and 100")
+else:
+    print("Number is outside the range")
+```
+
+Python also allows a shorter form:
+
+```python
+if 1 <= number <= 100:
+    print("Valid range")
+```
+
+This is called a **chained comparison**.
+
+---
+
+# 08 — NESTED IF STATEMENTS
+
+A nested `if` means placing an `if` statement inside another `if` statement.
+
+Imagine a system that checks whether a student is eligible for a scholarship.
+
+### Conditions
+
+1. The student must have a grade of at least 16.
+2. The student must also have no outstanding disciplinary violations.
+
+### Example
+
+```python
+grade = float(input("Enter your grade: "))
+
+disciplinary_record = input(
+    "Any disciplinary violations? (yes/no): "
+)
+
+if grade >= 16:
+
+    if disciplinary_record == "no":
+        print("Congratulations! You qualify for the scholarship.")
+
+    else:
+        print("Your disciplinary record prevents eligibility.")
+
+else:
+    print("Your grade is insufficient.")
+```
+
+### Understanding Nested Conditions
+
+- The outer condition checks the grade.
+- The inner condition checks the disciplinary record only if the grade is sufficient.
+- This technique is useful when decisions depend on previous decisions.
+
+### Flowchart
+
+```text
+                 START
+                   |
+                   v
+             Is grade >= 16?
+               /       \
+             NO         YES
+             |           |
+             v           v
+       Grade insufficient   No disciplinary
+                              violations?
+                             /       \
+                           YES        NO
+                            |          |
+                            v          v
+                       Scholarship  Not eligible
+                        eligible
+```
+
+---
+
+# 09 — IN AND NOT IN OPERATORS
+
+These operators check whether an element exists inside a sequence or collection.
+
+## Example 01 — Checking a Character
+
+```python
+language = "Python"
+
+if "P" in language:
+    print("The letter P exists")
+else:
+    print("The letter P does not exist")
+```
+
+## Example 02 — Checking a Country
+
+```python
+countries = ["Algeria", "Germany", "Italy", "France"]
+
+country = input("Enter a country: ")
+
+if country in countries:
+    print("Country found")
+else:
+    print("Country not found")
+```
+
+Here, `countries` is a list.
+
+We will study lists in detail in Lesson 07.
+
+## Example 03 — Using NOT IN
+
+```python
+blocked_users = ["user1", "user2", "user3"]
+
+username = input("Enter username: ")
+
+if username not in blocked_users:
+    print("Access permitted")
+else:
+    print("Access denied")
+```
+
+---
+
+# 10 — CONDITIONAL EXPRESSIONS (TERNARY OPERATOR)
+
+Python also provides a shorter way of writing simple conditions.
+
+### Normal Version
+
+```python
+age = 23
+
+if age >= 18:
+    result = "Adult"
+else:
+    result = "Minor"
+
+print(result)
+```
+
+### Short Version
+
+```python
+age = 23
+
+result = "Adult" if age >= 18 else "Minor"
+
+print(result)
+```
+
+Both programs produce the same result.
+
+### Syntax
+
+```python
+value_if_true if condition else value_if_false
+```
+
+Use this for simple decisions.
+
+For complicated logic, normal `if` statements are easier to understand.
+
+---
+
+# 11 — PRACTICAL PROJECT 01
+
+## UNIVERSITY STUDENT EVALUATION SYSTEM
+
+<details>
+<summary><b>PROJECT SPECIFICATION</b></summary>
+
+**Project Type:** Beginner Python Application
+
+**Domain:** Education / Academic Evaluation
+
+**Programming Language:** Python 3
+
+**Main Concepts:**
+
+- Variables
+- User input
+- Type conversion
+- Arithmetic operations
+- Conditional statements
+- Logical operators
+- Input validation
+- f-strings
+
+</details>
+
+### Project Description
+
+Now let's build a complete beginner-level application.
+
+Our program will:
+
+1. Ask for the student's name.
+2. Ask for three examination grades.
+3. Calculate the average.
+4. Check whether the grades are valid.
+5. Determine the student's academic result.
+6. Display the final report.
+
+## Complete Python Source Code
+
+```python
+print("======================================")
+print("       UNIVERSITY GRADING SYSTEM")
+print("======================================")
+
+# STEP 01 — Student information
+
+name = input("Enter student name: ")
+
+# STEP 02 — Examination grades
+
+grade1 = float(input("Enter first grade: "))
+grade2 = float(input("Enter second grade: "))
+grade3 = float(input("Enter third grade: "))
+
+# STEP 03 — Validate grades
+
+if not (
+    0 <= grade1 <= 20
+    and 0 <= grade2 <= 20
+    and 0 <= grade3 <= 20
+):
+    print("Error: Grades must be between 0 and 20.")
+
+else:
+
+    # STEP 04 — Calculate average
+
+    average = (grade1 + grade2 + grade3) / 3
+
+    # STEP 05 — Display student report
+
+    print("\n========== STUDENT REPORT ==========")
+
+    print(f"Student: {name}")
+    print(f"Average: {average:.2f}/20")
+
+    # STEP 06 — Academic classification
+
+    if average >= 18:
+        print("Result: Excellent")
+
+    elif average >= 16:
+        print("Result: Very Good")
+
+    elif average >= 14:
+        print("Result: Good")
+
+    elif average >= 12:
+        print("Result: Fair")
+
+    elif average >= 10:
+        print("Result: Pass")
+
+    else:
+        print("Result: Fail")
+
+    print("====================================")
+```
+
+### Example Execution
+
+```text
+======================================
+       UNIVERSITY GRADING SYSTEM
+======================================
+
+Enter student name: Ahmed
+Enter first grade: 15
+Enter second grade: 17
+Enter third grade: 16
+
+========== STUDENT REPORT ==========
+
+Student: Ahmed
+Average: 16.00/20
+Result: Very Good
+====================================
+```
+
+### Technical Breakdown
+
+| Concept | Application |
+|---|---|
+| Variables | Store student information |
+| `input()` | Receive grades |
+| `float()` | Convert grades into numbers |
+| Arithmetic | Calculate average |
+| `if` | Check validity |
+| `elif` | Determine classification |
+| `else` | Handle failure |
+| `and` | Validate all grades |
+| `not` | Reverse the validation result |
+| f-strings | Display the report |
+
+**Engineering Perspective:** This project demonstrates how programming logic can transform user requirements into a decision-making application.
+
+---
+
+# 12 — OPERATOR PRECEDENCE
+
+When multiple operators appear in one expression, Python follows a specific order.
+
+For logical expressions, a useful precedence order is:
+
+| Priority | Operator |
+|:---:|---|
+| 1 | Parentheses `()` |
+| 2 | Comparisons (`==`, `>`, `<`, etc.) |
+| 3 | `not` |
+| 4 | `and` |
+| 5 | `or` |
+
+### Example
+
+```python
+result = True or False and False
+
+print(result)
+```
+
+**Output:**
+
+```text
+True
+```
+
+### Why?
+
+Because `and` is evaluated before `or`.
+
+Equivalent expression:
+
+```python
+result = True or (False and False)
+```
+
+For clarity, use parentheses when combining several conditions.
+
+---
+
+# 13 — PRACTICAL EXERCISES
+
+Now it's your turn.
+
+Try to write every program yourself before looking for help.
+
+## EXERCISE 01 — POSITIVE, NEGATIVE OR ZERO
+
+<kbd> EASY </kbd>
+
+Ask the user to enter an integer.
+
+Your program should determine whether the number is:
+
+- Positive.
+- Negative.
+- Zero.
+
+**Example:**
+
+```text
+Enter number: -15
+The number is negative.
+```
+
+## EXERCISE 02 — EVEN OR ODD
+
+<kbd> EASY </kbd>
+
+Ask the user to enter an integer.
+
+Use the modulus operator `%` to determine whether it is even or odd.
+
+**Hint:**
+
+```python
+number % 2
+```
+
+## EXERCISE 03 — MAXIMUM OF THREE NUMBERS
+
+<kbd> MEDIUM </kbd>
+
+Ask the user to enter three numbers.
+
+Determine the largest number using conditional statements.
+
+**Restriction:** Do not use Python's built-in `max()` function yet.
+
+## EXERCISE 04 — EXAMINATION RESULT
+
+<kbd> MEDIUM </kbd>
+
+Ask for a grade between 0 and 20.
+
+Classify the result:
+
+| Grade | Classification |
+|---|---|
+| 18–20 | Excellent |
+| 16–17.99 | Very Good |
+| 14–15.99 | Good |
+| 12–13.99 | Fair |
+| 10–11.99 | Pass |
+| 0–9.99 | Fail |
+
+Also reject invalid grades.
+
+## EXERCISE 05 — LOGIN AUTHENTICATION
+
+<kbd> MEDIUM </kbd>
+
+Create a program that asks for a username and password.
+
+**Requirements:**
+
+- Username must be `admin`.
+- Password must be `python2026`.
+- If both are correct, display `Access Granted`.
+- Otherwise, display `Access Denied`.
+
+## EXERCISE 06 — LEAP YEAR DETECTOR
+
+<kbd> CHALLENGE </kbd>
+
+Ask the user to enter a year.
+
+A year is a leap year if:
+
+- It is divisible by 400, OR
+- It is divisible by 4 but not divisible by 100.
+
+**Hint:**
+
+```python
+year % 4 == 0
+```
+
+Test your program with:
+
+| Year | Expected result |
+|---:|---|
+| 2024 | Leap year |
+| 2025 | Not a leap year |
+| 1900 | Not a leap year |
+| 2000 | Leap year |
+
+## EXERCISE 07 — ELECTRICAL PROTECTION SYSTEM
+
+<kbd> ENGINEERING CHALLENGE </kbd>
+
+Imagine you're programming an electrical protection controller.
+
+Ask the user to enter:
+
+- Voltage.
+- Current.
+
+### Requirements
+
+| Condition | System Response |
+|---|---|
+| Voltage exceeds 250 V | `OVER-VOLTAGE WARNING` |
+| Current exceeds 10 A | `OVER-CURRENT WARNING` |
+| Both occur | `CRITICAL SYSTEM WARNING` |
+| Neither occurs | `SYSTEM NORMAL` |
+
+Use logical operators to implement the conditions.
+
+**Engineering Objective:** Translate electrical protection requirements into Boolean logic and conditional programming.
+
+---
+
+# 14 — LESSON 03 KNOWLEDGE EXAMINATION
+
+Test your understanding before moving to loops.
+
+**Total Questions:** 10
+
+**Objective:** Evaluate your knowledge of comparison operators, conditional statements, logical operators, and decision-making.
+
+### QUESTION 01
+
+What is the result of `10 == 10`?
+
+- [ ] False
+- [x] True
+- [ ] 10
+- [ ] Error
+
+### QUESTION 02
+
+Which statement executes when an `if` condition is false?
+
+- [ ] elif
+- [ ] for
+- [x] else
+- [ ] while
+
+### QUESTION 03
+
+What does the `and` operator require?
+
+- [ ] At least one true condition
+- [x] Both conditions true
+- [ ] Both conditions false
+- [ ] No conditions
+
+### QUESTION 04
+
+What does `not True` return?
+
+- [ ] True
+- [x] False
+- [ ] None
+- [ ] Error
+
+### QUESTION 05
+
+What is `15 % 2`?
+
+- [ ] 7
+- [ ] 0
+- [x] 1
+- [ ] 2
+
+### QUESTION 06
+
+Which keyword checks another condition?
+
+- [ ] otherwise
+- [x] elif
+- [ ] repeat
+- [ ] check
+
+### QUESTION 07
+
+What does `5 > 3 and 10 < 20` return?
+
+- [ ] False
+- [x] True
+- [ ] 10
+- [ ] Error
+
+### QUESTION 08
+
+Which year is a leap year?
+
+- [ ] 1900
+- [ ] 2025
+- [x] 2000
+- [ ] 2100
+
+### QUESTION 09
+
+What does `'P' in 'Python'` return?
+
+- [ ] False
+- [x] True
+- [ ] None
+- [ ] Error
+
+### QUESTION 10
+
+What is the purpose of nested `if` statements?
+
+- [ ] Repeat code
+- [ ] Store variables
+- [x] Check decisions inside other decisions
+- [ ] Convert strings
+
+---
+
+# 15 — LESSON SUMMARY
+
+Congratulations! You have completed Lesson 03.
+
+In this lesson, you learned how to build decision-making programs using Python.
+
+### Concepts Covered
+
+| No. | Concept | Status |
+|:---:|---|:---:|
+| 01 | Comparison operators | Completed |
+| 02 | `if` statement | Completed |
+| 03 | `else` statement | Completed |
+| 04 | `elif` statement | Completed |
+| 05 | Logical operators | Completed |
+| 06 | Combining conditions | Completed |
+| 07 | Nested conditions | Completed |
+| 08 | `in` and `not in` | Completed |
+| 09 | Ternary operator | Completed |
+| 10 | Operator precedence | Completed |
+| 11 | Student grading project | Completed |
+
+### What You Can Now Build
+
+- Basic authentication systems.
+- Student evaluation applications.
+- Temperature classification systems.
+- Decision-based automation programs.
+- Basic electrical protection logic.
+
+---
+
+# 16 — NEXT LESSON: LESSON 04
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:080808,100:145DA0&height=150&section=header&text=LESSON%2004&fontSize=38&fontColor=FFFFFF&animation=fadeIn&desc=LOOPS%20IN%20PYTHON&descSize=20&descColor=00D4FF" width="100%"/>
+
+### BEGINNER → INTERMEDIATE
+
+**How to make Python repeat instructions automatically.**
+
+</div>
+
+This is one of the most important lessons in programming.
+
+### Topics We Will Study
+
+1. Why loops are necessary.
+2. `while` loops.
+3. `for` loops.
+4. The `range()` function.
+5. `break` statements.
+6. `continue` statements.
+7. Nested loops.
+8. Infinite loops and how to avoid them.
+9. Loop counters and accumulators.
+10. Number patterns and multiplication tables.
+11. Real-world engineering applications.
+12. A complete ATM simulation project.
+
+**Practical Objective:** Develop programs that can repeat calculations, process hundreds of values, and automate tasks.
+
+---
+
+# 17 — COURSE PROGRESS TRACKER
+
+<div align="center">
+
+### PYTHON ZERO TO ADVANCED
+
+![Progress](https://img.shields.io/badge/Progress-3%2F50%20Lessons-00D4FF?style=for-the-badge)
+
+</div>
+
+| Lesson | Topic | Status |
+|:---:|---|:---:|
+| 01 | Python Fundamentals | Completed |
+| 02 | Input and Strings | Completed |
+| 03 | Conditions and Logic | Completed |
+| 04 | Loops | Next |
+| 05–50 | Intermediate to Advanced Python | Upcoming |
+
+**Current Progress: 3 / 50 Lessons**
+
+---
+
+<div align="center">
+
+## KEEP LEARNING. KEEP BUILDING.
+
+**One important rule:** Don't rush. Try the seven exercises, especially the electrical protection system.
+
+Understanding how to translate engineering requirements into programming conditions is a valuable skill.
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D4FF,50:0D47A1,100:050505&height=120&section=footer" width="100%"/>
+
+**PYTHON ZERO TO ADVANCED — LESSON 03**
+
+*From writing instructions to building intelligent decision-making systems.*
+
+</div>
